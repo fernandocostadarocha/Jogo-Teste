@@ -1,11 +1,19 @@
-- name: install-godot
+- name: Godot Setup
   # You may pin to the exact commit or the version.
-  # uses: u-w-p/install-godot@27399bfaeab50915e04b09d1391efdf4c41bac4e
-  uses: u-w-p/install-godot@v2
+  # uses: lihop/godot-setup@c20123b19b7804a9bead6412b863450c2848f1d6
+  uses: lihop/godot-setup@v3.0.0
   with:
-    # Godot version to download
-    godot-version: 
-    # If set to true, will download Mono version of Godot
+    # Godot version to use
+    version: # default is 4.3-stable
+    # Target architecture (x86_64, arm64, x86_32, arm32). Auto-detected if not specified.
+    arch: # optional
+    # Use the Mono build
     mono: # optional
-    # If set to false, will skip the default export templates download
-    download-templates: # optional, default is true
+    # Name of the Godot executable that will be added to PATH
+    alias: # optional, default is godot
+    # Whether to save/restore Godot download (and mesa-dist-win on Windows runners) to/from cache
+    cache: # optional, default is true
+    # Whether to download export templates
+    export-templates: # optional
+    # 
+    github-token: # optional, default is ${{ github.token }}
